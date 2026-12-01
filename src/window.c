@@ -283,6 +283,11 @@ bool window_update_normal_hints(i3Window *win, xcb_get_property_reply_t *reply, 
 
         ASSIGN_IF_CHANGED(win->min_width, size_hints.min_width);
         ASSIGN_IF_CHANGED(win->min_height, size_hints.min_height);
+    } else {
+        DLOG("Clearing minimum size\n");
+
+        ASSIGN_IF_CHANGED(win->min_width, 0);
+        ASSIGN_IF_CHANGED(win->min_height, 0);
     }
 
     if ((size_hints.flags & XCB_ICCCM_SIZE_HINT_P_MAX_SIZE)) {
