@@ -21,7 +21,7 @@
  * Returns -1 when read() fails, errno will remain.
  * Returns -2 on EOF.
  * Returns -3 when the IPC protocol is violated (invalid magic, unexpected
- * message type, EOF instead of a message). Additionally, the error will be
+ * message type, EOF instead of a message, message too large). Additionally, the error will be
  * printed to stderr.
  * Returns 0 on success.
  *
@@ -63,6 +63,11 @@ int ipc_recv_message(int sockfd, uint32_t *message_type,
     walk += sizeof(uint32_t);
     if (message_type != NULL) {
         memcpy(message_type, walk, sizeof(uint32_t));
+    }
+
+    if (*reply_length > I3_IPC_MAX_MESSAGE_SIZE) {
+        ELOG("IPC: message too large (%" PRIu32 " bytes)\n", *reply_length);
+        return -3;
     }
 
     *reply = smalloc(*reply_length);

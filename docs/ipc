@@ -54,6 +54,8 @@ magic string comes the length of the payload of the message as a 32-bit
 integer, and the type of the message as a 32-bit integer (the integers are not
 converted, so they are in native byte order).
 
+Messages whose payload length exceeds 128 MiB are rejected and the connection is closed. 
+
 The magic string currently is "i3-ipc" and will only be changed when a change
 in the IPC API is done which breaks compatibility (we hope that we don’t need
 to do that).
