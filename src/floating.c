@@ -546,6 +546,7 @@ void floating_move_to_pointer(Con *con) {
     Output *output = get_output_containing(reply->root_x, reply->root_y);
     if (output == NULL) {
         ELOG("The pointer is not on any output, cannot move the container here.\n");
+        FREE(reply);
         return;
     }
 
