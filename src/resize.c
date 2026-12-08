@@ -275,6 +275,11 @@ void resize_graphical_handler(Con *first, Con *second, orientation_t orientation
         return;
     }
 
+    if (!con_exists(first) || !con_exists(second) || first->parent != second->parent) {
+        DLOG("Tree changed during resize drag, not resizing.\n");
+        return;
+    }
+
     int pixels = (new_position - initial_position);
     DLOG("Done, pixels = %d\n", pixels);
 
