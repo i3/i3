@@ -2523,7 +2523,9 @@ Use the +move+ command to move a container.
 move <left|right|down|up> [<amount> [px|ppt]]
 
 # Moves the container to the specified pos_x and pos_y
-# coordinates on the screen.
+# coordinates.
+# px is an absolute coordinate across all outputs.
+# ppt is a percentage of the size of the current output.
 move position <pos_x> [px|ppt] <pos_y> [px|ppt]
 
 # Moves the container to the center of the screen.
@@ -2544,9 +2546,11 @@ bindsym $mod+k move down
 bindsym $mod+l move up
 bindsym $mod+semicolon move right
 
-# Move container, but make floating containers
-# move more than the default
+# Move container, but make floating containers move more than the default
 bindsym $mod+j move left 20 px
+
+# Move floating container to the top-left corner of its current output
+bindsym $mod+t move position 0 ppt 0 ppt
 
 # Move floating container to the center of all outputs
 bindsym $mod+c move absolute position center
