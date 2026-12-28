@@ -20,7 +20,6 @@ typedef struct dialog_t {
 } dialog_t;
 
 static TAILQ_HEAD(dialogs_head, dialog_t) dialogs = TAILQ_HEAD_INITIALIZER(dialogs);
-static int raised_signal;
 static int backtrace_done = 0;
 
 static int sighandler_backtrace(void);
@@ -300,7 +299,6 @@ static void handle_signal(int sig, siginfo_t *info, void *data) {
     action.sa_flags = 0;
     sigemptyset(&action.sa_mask);
     sigaction(sig, &action, NULL);
-    raised_signal = sig;
 
     sighandler_setup();
     sighandler_create_dialogs();
